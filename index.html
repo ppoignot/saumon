@@ -239,7 +239,9 @@ const FORMATS = {
 };
 const OCC = {noel:'Noël', nouvel_an:'Nouvel an'};
 const live = typeof google !== 'undefined' && google.script && google.script.run;
-const API_URL = 'https://script.google.com/macros/s/AKfycbyzk8gBcyHBg8RMI_M-0WO8bJEKHDmXUIS2G33sbSia6mZVLWlK46pRUdsuLU-EDtQ-bg/exec';
+// Commandes enregistrées dans le hub Nexys (LIFE › Saumon). Ancien point d'entrée, gardé en secours :
+// API_URL = 'https://script.google.com/macros/s/AKfycbyzk8gBcyHBg8RMI_M-0WO8bJEKHDmXUIS2G33sbSia6mZVLWlK46pRUdsuLU-EDtQ-bg/exec';
+const API_URL = 'https://hub.nexys.fr/api/saumon/public';
 const remote = !live && /^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent/.test(location.hostname);
 function callApi(action, payload){
   return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action, payload}), credentials:'omit', redirect:'follow'})
